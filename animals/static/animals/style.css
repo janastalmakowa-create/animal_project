@@ -1,0 +1,46 @@
+/* основное оформление */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #e6ebe7;
+    color: #233832;
+    font: 16px Arial, sans-serif;
+}
+header {
+    background: #244b40;
+    color: white;
+    padding: 18px 5%;
+}
+header h2 { margin: 0 0 12px; }
+nav { display: flex; gap: 20px; flex-wrap: wrap; }
+nav a { color: white; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+main {
+    max-width: 1000px;
+    background: white;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 10px;
+}
+h1 { margin-top: 0; font-size: 28px; }
+/* строка поиска */
+form { display: flex; align-items: center; gap: 10px; margin: 20px 0; }
+input, button {
+    padding: 10px;
+    font: inherit;
+    border: 1px solid #acbfb3;
+    border-radius: 5px;
+}
+button { background: #244b40; color: white; cursor: pointer; }
+form a { color: #236657; }
+/* таблица */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 13px; border: 1px solid #aebfb4; text-align: left; }
+th { background: #dce8df; }
+tr:nth-child(even) { background: #f4f7f4; }
+.empty { padding: 15px; background: #f4ecd8; border-radius: 5px; }
+@media (max-width: 650px) {
+    main { margin: 12px; padding: 14px; overflow-x: auto; }
+    form { flex-wrap: wrap; }
+    input { max-width: 100%; }
+}

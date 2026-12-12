@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Каталог{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'animals/style.css' %}">
+</head>
+<body>
+    <header>
+        <h2>Учебный каталог</h2>
+        <nav>
+            <a href="{% url 'mammal_list' %}">Млекопитающие</a>
+            <a href="{% url 'bird_list' %}">Птицы</a>
+            <a href="{% url 'painting_list' %}">Картины</a>
+            <a href="{% url 'sculpture_list' %}">Скульптуры</a>
+            <a href="{% url 'exhibit_list' %}">Все экспонаты</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

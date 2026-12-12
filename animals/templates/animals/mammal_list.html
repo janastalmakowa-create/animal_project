@@ -1,0 +1,29 @@
+{% extends 'animals/base.html' %}
+{% block title %}Млекопитающие{% endblock %}
+{% block content %}
+<h1>Список млекопитающих</h1>
+<p>Поиск по названию или месту обитания.</p>
+<!-- форма поиска -->
+<form method="get">
+    <input type="text" name="search" value="{{ search_query }}"
+           placeholder="Например, лев" aria-label="Поиск">
+    <button type="submit">Найти</button>
+    <a href="{% url 'mammal_list' %}">Сбросить</a>
+</form>
+{% if mammals %}
+<table>
+    <tr>
+        <th>Название</th><th>Обитание</th><th>Цвет шерсти</th>
+    </tr>
+    {% for mammal in mammals %}
+    <tr>
+        <td>{{ mammal.get_name }}</td>
+        <td>{{ mammal.get_habitat }}</td>
+        <td>{{ mammal.get_fur_color }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="empty">Нет результатов, соответствующих поиску.</p>
+{% endif %}
+{% endblock %}

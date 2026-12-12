@@ -1,0 +1,29 @@
+{% extends 'animals/base.html' %}
+{% block title %}Птицы{% endblock %}
+{% block content %}
+<h1>Список птиц</h1>
+<p>Поиск по названию или размаху крыльев.</p>
+<!-- форма поиска -->
+<form method="get">
+    <input type="text" name="search" value="{{ search_query }}"
+           placeholder="Например, 80" aria-label="Поиск">
+    <button type="submit">Найти</button>
+    <a href="{% url 'bird_list' %}">Сбросить</a>
+</form>
+{% if birds %}
+<table>
+    <tr>
+        <th>Название</th><th>Обитание</th><th>Размах крыльев, см</th>
+    </tr>
+    {% for bird in birds %}
+    <tr>
+        <td>{{ bird.get_name }}</td>
+        <td>{{ bird.get_habitat }}</td>
+        <td>{{ bird.get_wing_span }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="empty">Нет результатов, соответствующих поиску.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'animals/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p>Музей экспонатов. Поиск по всем полям.</p>
+<!-- форма поиска -->
+<form method="get">
+    <input type="text" name="search" value="{{ search_query }}"
+           placeholder="Введите запрос" aria-label="Поиск">
+    <button type="submit">Найти</button>
+    <a href="?search=">Сбросить</a>
+</form>
+{% if rows %}
+<table>
+    <tr>
+        {% for header in headers %}
+        <th>{{ header }}</th>
+        {% endfor %}
+    </tr>
+    {% for row in rows %}
+    <tr>
+        {% for value in row %}
+        <td>{{ value }}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="empty">Нет результатов, соответствующих поиску.</p>
+{% endif %}
+{% endblock %}
